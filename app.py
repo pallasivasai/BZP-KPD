@@ -3,7 +3,7 @@ from google import genai
 from google.genai import types
 from datetime import datetime
 
-st.set_page_config(page_title="BZPHS KPD | Learning Studio", page_icon="🎓", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="BZPHS KPD | Learning Studio", page_icon="🎓", layout="wide", initial_sidebar_state="collapsed")
 
 # ── Visual identity ──────────────────────────────────────────────────────────
 st.markdown("""
@@ -48,6 +48,39 @@ html,body,[class*="css"]{font-family:'DM Sans',sans-serif}
 hr{border-color:#e9edf6}
 footer{visibility:hidden}
 @media(max-width:700px){.block-container{padding:1rem}.hero{padding:27px 23px;border-radius:22px}.hero h1{font-size:39px}.hero:after{right:-20%;font-size:150px}}
+
+/* Hide Streamlit chrome and keep the canvas clean */
+[data-testid="stSidebar"],[data-testid="collapsedControl"]{display:none!important}
+header[data-testid="stHeader"]{background:transparent}
+.top-brand{display:flex;align-items:center;gap:13px;margin:0 0 20px;padding:4px 2px}
+.top-logo{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,#344fca,#8873ed);font-size:24px;box-shadow:0 9px 24px #5264c52c}
+.top-name{font-family:'Plus Jakarta Sans';font-size:20px;line-height:1.1;font-weight:800;color:#172554;letter-spacing:-.5px}
+.top-name span{color:#6959d7}
+.top-caption{font-size:9px;font-weight:800;letter-spacing:2px;color:#8b93ad;margin-top:5px}
+.top-spacer{flex:1}
+.top-status{font-size:10px;letter-spacing:1.2px;font-weight:800;color:#7c86a3;background:white;border:1px solid #e8eaf3;padding:10px 14px;border-radius:99px}
+.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#39c99b;margin-right:7px;box-shadow:0 0 0 4px #39c99b20}
+div[role="radiogroup"]{display:flex;gap:9px;background:#eef0f8;padding:7px;border-radius:16px;width:max-content;max-width:100%;margin:0 0 22px}
+div[role="radiogroup"] label{border-radius:11px!important;padding:9px 17px!important;border:1px solid transparent!important;transition:all .22s ease!important;font-weight:700!important;color:#66708e!important}
+div[role="radiogroup"] label:hover{background:#fff!important;transform:translateY(-2px);box-shadow:0 5px 15px #202d6414}
+div[role="radiogroup"] label[data-checked="true"]{background:linear-gradient(100deg,#3157d5,#7158dc)!important;color:white!important;box-shadow:0 7px 18px #5364c53d}
+div[role="radiogroup"] label[data-checked="true"] *{color:white!important}
+.hero{animation:heroIn .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.feature,.stat,.soft-panel{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.feature:hover,.stat:hover,.soft-panel:hover{transform:translateY(-6px);box-shadow:0 18px 38px #2738781b;border-color:#cbd4fa}
+.feature-icon{transition:transform .3s ease,filter .3s ease}
+.feature:hover .feature-icon{transform:rotate(-7deg) scale(1.09);filter:saturate(1.2)}
+.stButton>button{transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.stButton>button:hover,.stDownloadButton button:hover{transform:translateY(-2px);box-shadow:0 9px 20px #465cc52b;filter:brightness(1.04)}
+.stTextInput input:focus,.stTextArea textarea:focus{border-color:#7b70e5!important;box-shadow:0 0 0 3px #7868e51c!important}
+@media(max-width:700px){
+ .block-container{padding:.9rem}
+ .top-brand{gap:9px}.top-logo{width:42px;height:42px}
+ .top-name{font-size:17px}.top-status{font-size:8px;padding:8px}
+ div[role="radiogroup"]{width:100%;gap:3px;justify-content:space-between}
+ div[role="radiogroup"] label{padding:8px 9px!important;font-size:11px!important}
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -63,28 +96,24 @@ def ask_gemini(prompt, instruction):
     if not key:
         raise RuntimeError("Gemini API key missing. Add GEMINI_API_KEY in Streamlit → App settings → Secrets.")
     client = genai.Client(api_key=key)
-    model = st.session_state.get("model", "gemini-2.5-flash")
+    model = "gemini-2.5-flash"
     config = types.GenerateContentConfig(system_instruction=instruction, temperature=0.55, max_output_tokens=4096)
     response = client.models.generate_content(model=model, contents=prompt, config=config)
     if not getattr(response, "text", None):
         raise RuntimeError("Gemini returned an empty response. Please try again.")
     return response.text
 
-# ── Sidebar ──────────────────────────────────────────────────────────────────
-with st.sidebar:
-    st.markdown('<div class="brandmark"><div class="brandicon">🎓</div><div><div class="brandname">BZPHS KPD</div><div class="brandtag">Learning Studio</div></div></div>', unsafe_allow_html=True)
-    st.caption("YOUR SPACE TO LEARN & DISCOVER")
-    page = st.radio("MENU", ["Overview", "AI Tutor", "Study Studio", "About"], label_visibility="visible", key="page_choice")
-    st.divider()
-    st.markdown("**AI CONFIGURATION**")
-    st.selectbox("Gemini model", ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"], key="model")
-    if get_api_key():
-        st.success("Gemini connection key found", icon="🔐")
-    else:
-        st.warning("Add your Gemini key in Streamlit Secrets", icon="🔑")
-    st.divider()
-    st.caption("A brighter way to learn.")
-    st.caption("Powered by Google Gemini")
+# ── Clean top navigation (no sidebar) ──────────────────────────────────────
+st.markdown("""
+<div class="top-brand">
+  <div class="top-logo">🎓</div>
+  <div><div class="top-name">BZPHS <span>KPD</span></div><div class="top-caption">LEARNING STUDIO</div></div>
+  <div class="top-spacer"></div>
+  <div class="top-status"><span class="status-dot"></span> YOUR LEARNING SPACE</div>
+</div>
+""", unsafe_allow_html=True)
+page = st.radio("Navigation", ["Overview", "AI Tutor", "Study Studio", "About"],
+                horizontal=True, label_visibility="collapsed", key="page_choice")
 
 # ── Shared page masthead ─────────────────────────────────────────────────────
 st.markdown(f"""
