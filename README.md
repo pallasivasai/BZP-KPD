@@ -2,7 +2,7 @@
 
 BZPHS KPD is a school-focused learning website built with **Python, Streamlit, and the Google Gemini API**. It gives students a simple place to ask learning questions and generate study resources.
 
-The app is designed as a responsive, website-style interface with four main sections: Overview, AI Tutor, Study Studio, and About.
+The app uses a custom premium education-tech interface with responsive layouts, a compact top navigation, refined typography, interactive cards, page-specific headers, and four main sections: Overview, AI Tutor, Study Studio, and About.
 
 ## 1. How the application works
 
@@ -47,7 +47,7 @@ Explains the purpose and technologies used by the website.
 - **Streamlit:** website interface, navigation, chat input, forms, and downloads.
 - **Google GenAI SDK:** sends requests to Gemini and receives generated responses.
 - **Google Gemini:** generates explanations, answers, notes, and quizzes.
-- **CSS:** custom styling, responsive layout, and interactive visual effects.
+- **CSS:** custom styling, responsive layout, hover effects, transitions, and visual design system.
 
 Main files:
 
