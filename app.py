@@ -202,9 +202,14 @@ elif page == "AI Tutor":
         st.markdown('<div class="soft-panel"><div style="font-size:27px;margin-bottom:8px">👋</div><h3 style="font-family:Plus Jakarta Sans;color:#202e62;margin:0 0 7px">Welcome! What are we learning today?</h3><p style="color:#77819b;margin:0;line-height:1.7">I can simplify lessons, explain difficult words, give examples and help you practise. There are no silly questions here.</p></div>', unsafe_allow_html=True)
         st.markdown('<div class="section-kicker">TRY ASKING</div>', unsafe_allow_html=True)
         prompts = st.columns(3)
-        for col, suggestion in zip(prompts, ["Explain photosynthesis simply", "What is a fraction?", "Help me understand gravity"]):
+        for index, (col, suggestion) in enumerate(zip(prompts, ["Explain photosynthesis simply", "What is a fraction?", "Help me understand gravity"])):
             with col:
-                st.button(suggestion, key="suggest_"+str(prompts.index(col)) if False else "suggest_"+str(["Explain photosynthesis simply", "What is a fraction?", "Help me understand gravity"].index(suggestion)), use_container_width=True, on_click=lambda q=suggestion: st.session_state.update({"pending_prompt": q}))
+                st.button(
+                    suggestion,
+                    key=f"suggest_{index}",
+                    use_container_width=True,
+                    on_click=lambda q=suggestion: st.session_state.update({"pending_prompt": q}),
+                )
 
     for item in st.session_state.chat_history:
         with st.chat_message(item["role"]):
