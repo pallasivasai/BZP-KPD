@@ -131,7 +131,7 @@ def ask_gemini(prompt, instruction):
     if not key:
         raise RuntimeError("Gemini API key missing. Add GEMINI_API_KEY in Streamlit → App settings → Secrets.")
     client = genai.Client(api_key=key)
-    model = "gemini-2.5-flash"
+    model = st.secrets.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
     config = types.GenerateContentConfig(system_instruction=instruction, temperature=0.55, max_output_tokens=4096)
     response = client.models.generate_content(model=model, contents=prompt, config=config)
     if not getattr(response, "text", None):
