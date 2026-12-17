@@ -82,7 +82,8 @@ div[role="radiogroup"] label[data-checked="true"] *{color:white!important}
 .feature h3{font-family:'Plus Jakarta Sans';font-size:18px;color:#172554;margin:0 0 8px;font-weight:800}
 .feature p{font-size:13px;color:#74809a;line-height:1.7;margin:0;max-width:360px}
 .feature-tag{display:inline-block;margin-top:17px;color:#5e65c6;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
-.soft-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:0 8px 28px #202d6409}
+.soft-panel{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:0 8px 28px #202d6409}
+.stat{position:relative;overflow:hidden}
 .tip{border-radius:16px;padding:15px 18px;background:#edf1ff;border:1px solid #dfe5ff;color:#3b4b89;font-size:13px;line-height:1.7}
 .stButton>button,.stDownloadButton button{border-radius:12px;font-weight:700;min-height:44px;border:1px solid #dce2f2;transition:transform .2s,box-shadow .2s,filter .2s}
 .stButton>button[kind="primary"]{background:linear-gradient(105deg,#3157d5,#7864e8);border:0;color:white;box-shadow:0 8px 20px #5264c52b}
