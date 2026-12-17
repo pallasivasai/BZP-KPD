@@ -77,8 +77,15 @@ footer{visibility:hidden}
 @media (hover:none),(pointer:coarse){
   .feature:active,.stat:active,.soft-panel:active{transform:scale(.985);box-shadow:0 10px 24px #3446a322}
 }
-\n/* Hide Streamlit chrome and keep the canvas clean */
+\n/* Hide Streamlit chrome and make the app feel like a standalone website */
 [data-testid="stSidebar"],[data-testid="collapsedControl"]{display:none!important}
+#MainMenu,footer,header[data-testid="stHeader"],[data-testid="stToolbar"],
+[data-testid="stDecoration"],[data-testid="stStatusWidget"]{visibility:hidden!important;height:0!important}
+[data-testid="stAppViewContainer"]{background:#f7f8fc}
+[data-testid="stMain"]{background:transparent}
+.block-container{max-width:1240px;padding-top:1.4rem}
+[data-testid="stVerticalBlock"]{gap:1rem}
+.stRadio>label{display:none!important}
 header[data-testid="stHeader"]{background:transparent}
 .top-brand{display:flex;align-items:center;gap:13px;margin:0 0 20px;padding:4px 2px}
 .top-logo{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,#344fca,#8873ed);font-size:24px;box-shadow:0 9px 24px #5264c52c}
@@ -132,6 +139,11 @@ def ask_gemini(prompt, instruction):
     return response.text
 
 # ── Clean top navigation (no sidebar) ──────────────────────────────────────
+# Change the navigation key only from callbacks, before the radio widget is
+# instantiated on the next rerun. This avoids StreamlitWidgetAlreadyInstantiatedError.
+def navigate_to(page_name):
+    st.session_state.page_choice = page_name
+
 st.markdown("""
 <div class="top-brand">
   <div class="top-logo">🎓</div>
@@ -164,15 +176,13 @@ if page == "Overview":
     with a:
         st.markdown('<div class="feature"><div class="feature-icon" style="background:#edf0ff">💬</div><h3>AI Tutor</h3><p>Ask questions, understand difficult concepts and get clear, friendly explanations whenever you need help.</p></div>', unsafe_allow_html=True)
         st.write("")
-        if st.button("Open AI Tutor  →", key="goto_tutor", use_container_width=True):
-            st.session_state.page_choice = "AI Tutor"
-            st.rerun()
+        st.button("Open AI Tutor  →", key="goto_tutor", use_container_width=True,
+                  on_click=navigate_to, args=("AI Tutor",))
     with b:
         st.markdown('<div class="feature"><div class="feature-icon" style="background:#e8f8f6">📚</div><h3>Study Studio</h3><p>Turn any topic into revision notes, step-by-step explanations, practice questions and quick quizzes.</p></div>', unsafe_allow_html=True)
         st.write("")
-        if st.button("Open Study Studio  →", key="goto_study", use_container_width=True):
-            st.session_state.page_choice = "Study Studio"
-            st.rerun()
+        st.button("Open Study Studio  →", key="goto_study", use_container_width=True,
+                  on_click=navigate_to, args=("Study Studio",))
     st.markdown('<div class="tip">💡 <b>Learning tip:</b> Ask “explain it like I am new to this topic” whenever a concept feels difficult. Understanding comes before memorising.</div>', unsafe_allow_html=True)
 
 elif page == "AI Tutor":
