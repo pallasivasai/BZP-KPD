@@ -67,6 +67,99 @@ Streamlit displays the answer to the student
         +---- Study Studio: review or download the material
 ```
 
+
+
+### 2.1 System architecture diagram
+
+This diagram shows the main components in the current implementation and how a student's request travels through them.
+
+```mermaid
+flowchart TB
+    S["Student in web browser"] --> UI["Streamlit website"]
+    UI --> NAV{"Selected learning tool"}
+    NAV -->|Ask a question| T["AI Tutor"]
+    NAV -->|Create study content| W["Study Studio"]
+    T --> P["Python application logic"]
+    W --> P
+    P --> SEC["Streamlit Secrets"]
+    SEC --> KEY["Gemini API credential"]
+    P --> SDK["Google GenAI SDK"]
+    KEY --> SDK
+    SDK --> API["Google Gemini API"]
+    API --> OUT["Generated text response"]
+    OUT --> CHECK["Response validation"]
+    CHECK --> UI
+    UI -->|Tutor answer| CHAT["Current chat session"]
+    UI -->|Study resource| FILE["Markdown download"]
+```
+
+**How to read it:** Both learning tools use the same Python-to-Gemini integration. The API credential is read from Streamlit Secrets; it is not displayed to the student. The application returns generated text to the page that requested it. No school database or permanent storage layer is part of this current architecture.
+
+### 2.2 AI Tutor conversation flow
+
+```mermaid
+flowchart TD
+    A([Student opens AI Tutor]) --> B{Is chat history empty?}
+    B -->|Yes| C["Show welcome message and suggested questions"]
+    B -->|No| D["Show recent conversation"]
+    C --> E["Student types or selects a question"]
+    D --> E
+    E --> F["Add user message to session history"]
+    F --> G["Prepare recent chat context (up to 12 messages)"]
+    G --> H["Add tutor teaching instructions"]
+    H --> I["Read API key and call Gemini"]
+    I --> J{Text response received?}
+    J -->|Yes| K["Display tutor answer"]
+    K --> L["Save answer in session history"]
+    L --> M{Ask another question?}
+    M -->|Yes| E
+    M -->|No| N([Conversation remains in current session])
+    J -->|No / API error| O["Show error message"]
+    O --> M
+```
+
+The chat history is maintained in Streamlit session state. It is not written to a permanent database.
+
+### 2.3 Study Studio content-generation flow
+
+```mermaid
+flowchart TD
+    A([Student opens Study Studio]) --> B["Enter topic or chapter"]
+    B --> C["Select class or grade"]
+    C --> D["Choose preferred language"]
+    D --> E["Choose learning activity"]
+    E --> F["Add optional instructions"]
+    F --> G["Submit the form"]
+    G --> H{Topic entered?}
+    H -->|No| I["Show validation warning"]
+    I --> B
+    H -->|Yes| J["Build structured prompt in Python"]
+    J --> K["Add teacher-style generation instructions"]
+    K --> L["Send request through Google GenAI SDK"]
+    L --> M["Gemini generates study material"]
+    M --> N{Response contains text?}
+    N -->|Yes| O["Save latest result in session state"]
+    O --> P["Display generated material"]
+    P --> Q["Student downloads Markdown file"]
+    N -->|No / API error| R["Display error message"]
+```
+
+### 2.4 Deployment and update flow
+
+```mermaid
+flowchart LR
+    DEV["Developer updates code"] --> GH["GitHub repository · main branch"]
+    GH --> SC["Streamlit Community Cloud"]
+    SECRET["Streamlit app Secrets"] --> SC
+    SC --> RUN["Run app.py"]
+    RUN --> WEB["Published BZPHS KPD website"]
+    WEB --> STUDENT["Student uses the website"]
+    STUDENT --> GEM["Gemini API request when AI is used"]
+    GEM --> WEB
+```
+
+The GitHub repository stores application source code. Streamlit Secrets supplies the private API credential at runtime. The real Gemini key must never be committed to GitHub.
+
 ### Step-by-step request lifecycle
 
 1. **Page loading:** Streamlit Cloud starts the Python application by executing `app.py`. Streamlit sends the interface to the student's browser.
