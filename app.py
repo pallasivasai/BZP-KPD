@@ -74,7 +74,7 @@ def ask_gemini(prompt, instruction):
 with st.sidebar:
     st.markdown('<div class="brandmark"><div class="brandicon">🎓</div><div><div class="brandname">BZPHS KPD</div><div class="brandtag">Learning Studio</div></div></div>', unsafe_allow_html=True)
     st.caption("YOUR SPACE TO LEARN & DISCOVER")
-    page = st.radio("MENU", ["Overview", "AI Tutor", "Study Studio", "About"], label_visibility="visible")
+    page = st.radio("MENU", ["Overview", "AI Tutor", "Study Studio", "About"], label_visibility="visible", key="page_choice")
     st.divider()
     st.markdown("**AI CONFIGURATION**")
     st.selectbox("Gemini model", ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"], key="model")
