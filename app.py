@@ -16,11 +16,11 @@ st.markdown("""
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 :root{
  --ink:#17213f;--muted:#69758f;--blue:#3659d9;--violet:#7864e8;
- --line:#e8ebf4;--paper:#f6f7fb;--mint:#dff7f0;--sky:#e8efff;
+ --line:#e9e6f2;--paper:#fbfaff;--mint:#dff8ef;--sky:#e9efff;--sun:#fff2cc;--pink:#ffe8ef;
 }
 *{box-sizing:border-box}
 html,body,[class*="css"]{font-family:'DM Sans',sans-serif}
-.stApp{background:var(--paper);color:var(--ink)}
+.stApp{background:radial-gradient(circle at 8% 8%,#f0edff 0,transparent 24%),radial-gradient(circle at 95% 30%,#fff3e8 0,transparent 22%),var(--paper);color:var(--ink)}
 [data-testid="stSidebar"],[data-testid="collapsedControl"]{display:none!important}
 #MainMenu,footer,header[data-testid="stHeader"],[data-testid="stToolbar"],
 [data-testid="stDecoration"],[data-testid="stStatusWidget"]{visibility:hidden!important;height:0!important}
@@ -42,13 +42,15 @@ div[role="radiogroup"] label:hover{background:#fff!important;transform:translate
 div[role="radiogroup"] label[data-checked="true"]{background:linear-gradient(105deg,#3157d5,#7864e8)!important;color:white!important;box-shadow:0 7px 18px #5364c53d}
 div[role="radiogroup"] label[data-checked="true"] *{color:white!important}
 .stRadio>label{display:none!important}
-.hero{position:relative;isolation:isolate;overflow:hidden;padding:46px 48px;border-radius:30px;background:linear-gradient(112deg,#111d43 0%,#263d83 52%,#6b5bd0 100%);box-shadow:0 22px 60px #24387822;color:#fff;animation:rise .65s ease both}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:46px 48px;border-radius:30px;background:linear-gradient(112deg,#24346f 0%,#4656b5 52%,#8870dc 100%);box-shadow:0 22px 60px #52449a20;color:#fff;animation:rise .65s ease both}
 .hero:before{content:"";position:absolute;z-index:-1;width:430px;height:430px;right:4%;top:-285px;border:1px solid #ffffff27;border-radius:50%;box-shadow:0 0 0 42px #ffffff09,0 0 0 90px #ffffff06}
 .hero:after{content:"✦";position:absolute;z-index:-1;right:10%;bottom:-105px;font-size:270px;color:#ffffff10}
 .eyebrow{font-size:10px;font-weight:800;letter-spacing:2.6px;text-transform:uppercase;color:#bfccff}
 .hero h1{font-family:'Plus Jakarta Sans';font-size:clamp(39px,5.1vw,64px);line-height:1.04;letter-spacing:-2.8px;color:#fff;margin:15px 0 15px;font-weight:800}
 .hero p{max-width:650px;color:#e1e8ff;font-size:15px;line-height:1.8;margin:0}
-.hero-pill{display:inline-flex;align-items:center;gap:8px;margin-top:25px;padding:9px 14px;border:1px solid #ffffff35;border-radius:99px;background:#ffffff12;color:#f3f5ff;font-size:11px;font-weight:700;letter-spacing:.3px}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;margin-top:25px;padding:9px 14px;border:1px solid #ffffff45;border-radius:99px;background:#ffffff17;color:#f3f5ff;font-size:11px;font-weight:700;letter-spacing:.3px}
+.student-note{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:7px 11px;border-radius:10px;background:#fff3ce;color:#72551a;font-size:10px;font-weight:800;letter-spacing:.7px;transform:rotate(-1deg)}
+.doodle{display:inline-block;font-size:19px;margin-left:9px;transform:rotate(9deg)}
 .page-hero{padding:27px 31px;border-radius:23px;background:linear-gradient(110deg,#182650,#354b91 65%,#6256bd);color:#fff;box-shadow:0 15px 38px #253a791c}
 .page-hero .eyebrow{color:#c4d0ff}
 .page-hero h1{font-family:'Plus Jakarta Sans';font-size:clamp(27px,3vw,38px);line-height:1.15;letter-spacing:-1.3px;margin:8px 0;color:#fff}
@@ -57,15 +59,26 @@ div[role="radiogroup"] label[data-checked="true"] *{color:white!important}
 .section-title{font-family:'Plus Jakarta Sans';font-size:26px;font-weight:800;letter-spacing:-.8px;color:#182344;margin:0 0 5px}
 .section-sub{color:#7b869e;font-size:13px;margin:0 0 17px;line-height:1.6}
 .stat{height:100%;background:#fff;border:1px solid var(--line);border-radius:19px;padding:18px 20px;box-shadow:0 7px 24px #26345d09;transition:.25s}
-.stat:hover{transform:translateY(-5px);box-shadow:0 16px 35px #26345d16;border-color:#cbd4fa}
+.stat:hover{transform:translateY(-7px) scale(1.025);box-shadow:0 18px 38px #6d5cbd25;border-color:#b9b0f1;background:linear-gradient(145deg,#fff,#faf8ff)}
 .stat-label{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#8b95aa;font-weight:800}
 .stat-value{font-family:'Plus Jakarta Sans';font-size:21px;font-weight:800;color:#26376c;margin-top:8px}
 .feature{height:100%;min-height:205px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:0 8px 28px #202d640a;transition:transform .28s,box-shadow .28s,border-color .28s;position:relative;overflow:hidden}
 .feature:after{content:"";position:absolute;width:130px;height:130px;right:-65px;bottom:-75px;border-radius:50%;background:#eef1ff;transition:transform .35s}
-.feature:hover{transform:translateY(-7px);box-shadow:0 20px 42px #2738781b;border-color:#cbd4fa}
+.feature:hover{transform:translateY(-9px) scale(1.012);box-shadow:0 22px 46px #6d5cbd29;border-color:#b9b0f1;background:linear-gradient(145deg,#fff,#fcfaff)}
 .feature:hover:after{transform:scale(1.7)}
 .feature-icon{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:23px;margin-bottom:19px;transition:transform .3s}
-.feature:hover .feature-icon{transform:rotate(-7deg) scale(1.1)}
+.feature:hover .feature-icon{transform:rotate(-9deg) scale(1.16);box-shadow:0 8px 18px #7864e82a}
+.feature:active{transform:translateY(-3px) scale(.99)}
+.stat,.feature,.soft-panel,.page-hero,.hero,.stButton>button,.stDownloadButton button{ -webkit-tap-highlight-color:transparent}
+@media(hover:hover) and (pointer:fine){
+ .feature,.stat,.soft-panel,.page-hero,.hero{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,border-color .25s ease,background .25s ease}
+ .feature:hover,.stat:hover,.soft-panel:hover{outline:2px solid #c9c0ff;outline-offset:2px}
+ .feature:hover:before,.stat:hover:before,.soft-panel:hover:before{opacity:1}
+ .feature:before,.stat:before,.soft-panel:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .2s;background:radial-gradient(220px circle at 50% 50%,rgba(125,105,230,.13),transparent 75%)}
+ .stButton>button:hover,.stDownloadButton button:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 12px 25px #6655c53b;border-color:#b8aff0}
+ div[role="radiogroup"] label:hover{transform:translateY(-3px) scale(1.025)!important;box-shadow:0 9px 20px #6554bf26!important}
+ input:hover,textarea:hover{border-color:#a69be9!important}
+}
 .feature h3{font-family:'Plus Jakarta Sans';font-size:18px;color:#172554;margin:0 0 8px;font-weight:800}
 .feature p{font-size:13px;color:#74809a;line-height:1.7;margin:0;max-width:360px}
 .feature-tag{display:inline-block;margin-top:17px;color:#5e65c6;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
@@ -152,20 +165,19 @@ page = st.radio(
 if page == "Overview":
     st.markdown("""
     <div class="hero">
-      <div class="eyebrow">A SMARTER WAY TO LEARN</div>
-      <h1>Make learning<br>your superpower.</h1>
-      <p>Explore ideas, understand difficult lessons and turn curiosity into confidence. Your personal AI learning companion is ready whenever you are.</p>
-      <span class="hero-pill">✦ &nbsp; ASK · DISCOVER · PRACTISE · GROW</span>
+      <div class="eyebrow">A LITTLE CURIOSITY GOES A LONG WAY</div>
+      <h1>Big ideas start<br>with little questions.</h1>
+      <p>Hey, learner! Explore cool ideas, make tricky lessons easier and learn at your own pace. This is your space to ask, try, make mistakes and grow.</p>
+      <span class="hero-pill">✦ &nbsp; ASK · DISCOVER · PRACTISE · GROW</span><br><span class="student-note">✎ &nbsp; MADE BY STUDENTS, FOR STUDENTS</span><span class="doodle">✿</span>
     </div>
     """, unsafe_allow_html=True)
 
     st.markdown('<div class="section-kicker">YOUR LEARNING SPACE</div><div class="section-title">Everything starts with curiosity.</div><div class="section-sub">A focused set of tools to help you learn at your own pace.</div>', unsafe_allow_html=True)
 
-    metrics = st.columns(3)
+    metrics = st.columns(2, gap="large")
     for col, label, value in [
-        (metrics[0], "AI COMPANION", "Always ready"),
-        (metrics[1], "STUDY TOOLS", "Notes · Quizzes"),
-        (metrics[2], "POWERED BY", "Google Gemini"),
+        (metrics[0], "YOUR STUDY BUDDY", "Always here to help"),
+        (metrics[1], "YOUR STUDY TOOLKIT", "Notes · Quizzes · Practice"),
     ]:
         with col:
             st.markdown(f'<div class="stat"><div class="stat-label">{label}</div><div class="stat-value">{value}</div></div>', unsafe_allow_html=True)
@@ -187,7 +199,7 @@ if page == "Overview":
 elif page == "AI Tutor":
     st.markdown("""
     <div class="page-hero">
-      <div class="eyebrow">YOUR PERSONAL LEARNING COMPANION</div>
+      <div class="eyebrow">NO QUESTION IS TOO SMALL</div>
       <h1>Let's make it make sense.</h1>
       <p>Ask questions, explore ideas and work through difficult concepts one step at a time.</p>
     </div>
@@ -249,7 +261,7 @@ elif page == "AI Tutor":
 elif page == "Study Studio":
     st.markdown("""
     <div class="page-hero">
-      <div class="eyebrow">YOUR PERSONAL STUDY WORKSPACE</div>
+      <div class="eyebrow">YOUR NOTES, YOUR WAY, YOUR PACE</div>
       <h1>Make every study session count.</h1>
       <p>Choose a topic, set your learning preferences and create useful study resources in seconds.</p>
     </div>
@@ -309,7 +321,7 @@ elif page == "Study Studio":
 elif page == "About":
     st.markdown("""
     <div class="page-hero">
-      <div class="eyebrow">ABOUT THE LEARNING STUDIO</div>
+      <div class="eyebrow">A STUDENT-FRIENDLY LEARNING CORNER</div>
       <h1>Built for curious minds.</h1>
       <p>A simple, supportive digital space that helps students ask better questions and grow their confidence.</p>
     </div>
@@ -318,7 +330,7 @@ elif page == "About":
     st.markdown('<div class="section-kicker">OUR PURPOSE</div><div class="section-title">Learning should feel approachable.</div><div class="section-sub">BZPHS KPD brings helpful AI learning tools together in one clean, student-friendly website.</div>', unsafe_allow_html=True)
     with st.container(border=True):
         st.markdown("### 🎓 BZPHS KPD")
-        st.write("BZPHS KPD is a Gemini-powered educational web application designed to support learning through conversation, explanations, revision notes and practice activities.")
+        st.write("BZPHS KPD is a student-friendly learning website created to make studying feel simpler, more creative and more enjoyable through friendly explanations, revision notes and practice activities.")
         st.write("**Built with**")
         st.markdown("- Python and Streamlit for the interactive website\n- Google Gemini API for AI-powered learning support\n- Custom CSS for the visual design and responsive experience")
     st.markdown('<div class="tip">📘 AI-generated answers can occasionally be inaccurate. Use your textbooks and teachers to verify important academic information.</div>', unsafe_allow_html=True)
