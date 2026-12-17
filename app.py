@@ -49,7 +49,35 @@ hr{border-color:#e9edf6}
 footer{visibility:hidden}
 @media(max-width:700px){.block-container{padding:1rem}.hero{padding:27px 23px;border-radius:22px}.hero h1{font-size:39px}.hero:after{right:-20%;font-size:150px}}
 
-/* Hide Streamlit chrome and keep the canvas clean */
+/* True pointer-aware interaction: hover, focus and active pointer feedback */
+:root{--pointer-glow:rgba(111,101,231,.16)}
+@media (hover:hover) and (pointer:fine){
+  .feature,.stat,.soft-panel,.tip,.hero,.top-logo,
+  div[data-testid="stChatMessage"],[data-testid="stVerticalBlockBorderWrapper"]{
+    position:relative;isolation:isolate;overflow:hidden;
+  }
+  .feature:before,.stat:before,.soft-panel:before,.tip:before,
+  div[data-testid="stChatMessage"]:before,
+  [data-testid="stVerticalBlockBorderWrapper"]:before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    opacity:0;transition:opacity .25s ease;
+    background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(111,101,231,.13),transparent 72%);
+  }
+  .feature:hover:before,.stat:hover:before,.soft-panel:hover:before,.tip:hover:before,
+  div[data-testid="stChatMessage"]:hover:before,
+  [data-testid="stVerticalBlockBorderWrapper"]:hover:before{opacity:1}
+  .feature:hover,.stat:hover,.soft-panel:hover{transform:translateY(-7px) scale(1.012);box-shadow:0 20px 42px #3446a326;border-color:#bfcaff}
+  .feature:active,.stat:active{transform:translateY(-2px) scale(.995)}
+  .top-logo:hover{transform:rotate(-8deg) scale(1.09);box-shadow:0 12px 28px #5966cf55}
+  .hero:hover{box-shadow:0 24px 65px #27387838}
+  .stButton>button:hover,.stDownloadButton button:hover{transform:translateY(-3px);box-shadow:0 12px 26px #465cc53b}
+  input:hover,textarea:hover{border-color:#9a91ef!important}
+  a,button,[role="button"],label{cursor:pointer}
+}
+@media (hover:none),(pointer:coarse){
+  .feature:active,.stat:active,.soft-panel:active{transform:scale(.985);box-shadow:0 10px 24px #3446a322}
+}
+\n/* Hide Streamlit chrome and keep the canvas clean */
 [data-testid="stSidebar"],[data-testid="collapsedControl"]{display:none!important}
 header[data-testid="stHeader"]{background:transparent}
 .top-brand{display:flex;align-items:center;gap:13px;margin:0 0 20px;padding:4px 2px}
